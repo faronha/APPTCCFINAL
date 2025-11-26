@@ -1,4 +1,4 @@
-package com.anonymous.nova.optimizer
+package com.pulseX.com.optimizer
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -31,9 +31,9 @@ class AutoOptimizerService : Service() {
   companion object {
     const val TAG = "AutoOptimizerService"
     const val CHANNEL_ID = "nova_optimizer_channel"
-    const val ACTION_START = "com.anonymous.nova.optimizer.ACTION_START"
-    const val ACTION_RUN_NOW = "com.anonymous.nova.optimizer.ACTION_RUN_NOW"
-    const val ACTION_STOP = "com.anonymous.nova.optimizer.ACTION_STOP"
+    const val ACTION_START = "com.pulseX.com.optimizer.ACTION_START"
+    const val ACTION_RUN_NOW = "com.pulseX.com.optimizer.ACTION_RUN_NOW"
+    const val ACTION_STOP = "com.pulseX.com.optimizer.ACTION_STOP"
   }
 
   private val scheduler = ScheduledThreadPoolExecutor(1)
@@ -238,6 +238,26 @@ class AutoOptimizerService : Service() {
       try { sum += computeDirSizeLocal(c) } catch (_: Throwable) { }
     }
     return sum
+  }
+
+  private fun deleteDirContents(dir: File?): Long {
+    if (dir == null || !dir.exists()) return 0L
+    var freed = 0L
+    val children = dir.listFiles() ?: return 0L
+    for (c in children) {
+      try {
+        if (c.isDirectory) {
+          freed += deleteDirContents(c)
+          if (c.delete()) freed += 0L
+        } else {
+          val len = c.length()
+          if (c.delete()) freed += len
+        }
+      } catch (e: Throwable) {
+        Log.e(TAG, "deleteDirContents: failed to delete ${c.path}: ${e.message}")
+      }
+    }
+    return freed
   }
 
   override fun onDestroy() {

@@ -1,4 +1,4 @@
-package com.anonymous.nova.optimizer
+package com.pulseX.com.optimizer
 
 import com.facebook.react.ReactPackage
 import com.facebook.react.bridge.NativeModule

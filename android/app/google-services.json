@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "561356061889",
+    "project_id": "anbur-3f960",
+    "storage_bucket": "anbur-3f960.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:561356061889:android:17c0c4624a585ae7b42840",
+        "android_client_info": {
+          "package_name": "com.pulseX.com"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA0d4QuVbk2Znm2P6N4MJdQYBS-S2X_BJE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

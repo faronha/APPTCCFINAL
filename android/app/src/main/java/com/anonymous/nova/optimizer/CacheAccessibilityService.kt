@@ -1,6 +1,7 @@
-package com.anonymous.nova.optimizer
+package com.pulseX.com.optimizer
 
 import android.accessibilityservice.AccessibilityService
+import java.io.File
 import android.util.Log
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -17,8 +18,8 @@ import java.util.concurrent.Executors
 class CacheAccessibilityService : AccessibilityService() {
 
     companion object {
-        const val ACTION_CLEAR_CACHE = "com.anonymous.nova.ACTION_CLEAR_CACHE"
-        const val ACTION_CLEAR_CACHE_RESULT = "com.anonymous.nova.ACTION_CLEAR_CACHE_RESULT"
+        const val ACTION_CLEAR_CACHE = "com.pulseX.com.ACTION_CLEAR_CACHE"
+        const val ACTION_CLEAR_CACHE_RESULT = "com.pulseX.com.ACTION_CLEAR_CACHE_RESULT"
         const val EXTRA_PKG = "packageName"
         @Volatile
         var instance: CacheAccessibilityService? = null

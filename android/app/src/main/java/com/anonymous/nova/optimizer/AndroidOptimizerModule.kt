@@ -1,4 +1,4 @@
-package com.anonymous.nova.optimizer
+package com.pulseX.com.optimizer
 
 import android.app.ActivityManager
 import android.app.admin.DevicePolicyManager
@@ -6,6 +6,7 @@ import android.app.usage.StorageStatsManager
 import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ApplicationInfo
 import android.net.Uri
 import android.os.Build
@@ -354,7 +355,7 @@ class AndroidOptimizerModule(
     try {
       val component = ComponentName(
         reactApplicationContext,
-        "com.anonymous.nova.optimizer.CacheAccessibilityService"
+        "com.pulseX.com.optimizer.CacheAccessibilityService"
       )
       val flat = component.flattenToString()
       val enabled = Settings.Secure.getString(
@@ -574,6 +575,26 @@ class AndroidOptimizerModule(
       addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
     reactApplicationContext.startActivity(intent)
+  }
+
+  @ReactMethod
+  fun openAssistant() {
+    try {
+      val intent = Intent(Intent.ACTION_ASSIST).apply {
+        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+      }
+      reactApplicationContext.startActivity(intent)
+    } catch (t: Throwable) {
+      try {
+        // Fallback: open voice input settings or general settings
+        val fallback = Intent(Settings.ACTION_VOICE_INPUT_SETTINGS).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
+        reactApplicationContext.startActivity(fallback)
+      } catch (_: Throwable) {
+        // final fallback: open general settings
+        val gen = Intent(Settings.ACTION_SETTINGS).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
+        reactApplicationContext.startActivity(gen)
+      }
+    }
   }
 
   @ReactMethod

@@ -10,6 +10,10 @@ npm-debug.*
 *.orig.*
 web-build/
 
+# Ignore local keystore properties and generated release keystore
+android/keystore.properties
+android/app/release-keystore.jks
+
 # macOS
 .DS_Store
 

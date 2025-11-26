@@ -35,13 +35,12 @@
     </service>
     <service
       android:name=".optimizer.AutoOptimizerService"
-      android:exported="false"
-      android:foregroundServiceType="none" />
+      android:exported="false" />
     <receiver
       android:name=".optimizer.CacheBroadcastReceiver"
       android:exported="true">
       <intent-filter>
-        <action android:name="com.anonymous.nova.ACTION_CLEAR_CACHE" />
+        <action android:name="com.pulseX.com.ACTION_CLEAR_CACHE" />
       </intent-filter>
     </receiver>
     <receiver

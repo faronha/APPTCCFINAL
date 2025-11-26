@@ -17,6 +17,7 @@ export type AndroidOptimizerModule = {
   trimMemory(level: number): Promise<boolean>
   openUsageAccessSettings(): void
   openAccessibilitySettings(): void
+  openAssistant(): void
   startAutoOptimize?(packages: string[]): Promise<boolean>
   startMetricsStreaming?(intervalMs: number): Promise<boolean>
   stopMetricsStreaming?(): Promise<boolean>

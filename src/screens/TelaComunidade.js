@@ -16,7 +16,7 @@ import { COLORS, FONTS, SPACING, BORDER_RADIUS, SHADOWS, GRADIENTS, COMMON_STYLE
 import { auth, db } from "../config/firebase";
 import { collection, addDoc, deleteDoc, doc, onSnapshot, serverTimestamp, query, orderBy } from "firebase/firestore";
 import { MaterialIcons } from "@expo/vector-icons";
-import { useToast } from "../src/components/feedback/ToastProvider";
+import { useToast } from "../components/feedback/ToastProvider";
 
 export default function TelaComunidade() {
   const [posts, setPosts] = useState([]);

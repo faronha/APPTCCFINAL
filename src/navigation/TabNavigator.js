@@ -6,6 +6,8 @@ import HeavyAppsScreen from '../screens/HeavyAppsScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import TweaksScreen from '../screens/TweaksScreen';
+import AndroidOptimizer from '../services/optimizer/AndroidOptimizer';
+import { TouchableOpacity } from 'react-native';
 import TelaNoticias from '../screens/TelaNoticias';
 import TelaComunidade from '../screens/TelaComunidade';
 
@@ -95,7 +97,26 @@ export default function TabNavigator() {
         name="Tweaks" 
         component={TweaksScreen}
         options={{
-          tabBarLabel: 'Tweaks',
+          tabBarLabel: 'Assistente',
+          tabBarButton: (props) => (
+            <TouchableOpacity
+              {...props}
+              onPress={async (e) => {
+                try {
+                  if (AndroidOptimizer && typeof AndroidOptimizer.openAssistant === 'function') {
+                    AndroidOptimizer.openAssistant();
+                  } else {
+                    // fallback: open accessibility settings
+                    if (AndroidOptimizer && typeof AndroidOptimizer.openAccessibilitySettings === 'function') {
+                      AndroidOptimizer.openAccessibilitySettings();
+                    }
+                  }
+                } catch (err) {
+                  console.warn('Open assistant failed', err);
+                }
+              }}
+            />
+          ),
         }}
       />
       <Tab.Screen 
